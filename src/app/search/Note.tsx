@@ -1,12 +1,7 @@
 import { useApp } from "@/lib/App";
 import { memo, type MouseEventHandler, useState } from "react";
 import { Avatar } from "./Avatar";
-import {
-	differenceInMinutes,
-	differenceInSeconds,
-	format,
-	isSameDay,
-} from "date-fns";
+import { formatNoteTime } from "./formatNoteTime";
 import { SnippableContent } from "./SnippableContent";
 import { nip19 } from "nostr-tools";
 import { Nip36Protection } from "./Nip36Protection";
@@ -18,21 +13,6 @@ type Props = {
 	profile: Content.Metadata | undefined;
 	queryTerms: string[];
 };
-
-function formatDatetime(date: Date, currentTime: Date) {
-	const sec = differenceInSeconds(currentTime, date);
-
-	if (sec < 60) {
-		return "<1m";
-	}
-	if (sec < 60 * 60) {
-		return `${differenceInMinutes(currentTime, date)}m`;
-	}
-	if (isSameDay(currentTime, date)) {
-		return format(date, "HH:mm");
-	}
-	return format(date, "yyyy-MM-dd");
-}
 
 const CopyButton = ({ text, title }: { text: string; title: string }) => {
 	const [isCopied, setIsCopied] = useState(false);
@@ -113,7 +93,7 @@ export const Note = memo(function Note({ note, profile, queryTerms }: Props) {
 
 							<div>
 								<span title={date.toISOString()} className="text-sm flex-none">
-									{formatDatetime(date, app.currentTime)}
+									{formatNoteTime(date, app.currentTime)}
 								</span>
 							</div>
 						</div>

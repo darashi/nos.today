@@ -1,4 +1,4 @@
-import { Content } from "nostr-typedef";
+import type { Content } from "nostr-typedef";
 
 type Props = {
 	pubkeyUri: string;

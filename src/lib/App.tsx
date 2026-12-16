@@ -1,7 +1,6 @@
-import { createRxNostr, type RxNostr } from "rx-nostr";
-import { verifier } from "rx-nostr-crypto";
-
+import { verifyEvent } from "nostr-tools/pure";
 import { createContext, useContext, useEffect, useState } from "react";
+import { createRxNostr, type RxNostr } from "rx-nostr";
 import { relays } from "./config";
 
 type AppContext = {
@@ -10,7 +9,7 @@ type AppContext = {
 };
 
 const rxNostr = createRxNostr({
-	verifier,
+	verifier: async (event) => verifyEvent(event),
 	connectionStrategy: "aggressive",
 });
 

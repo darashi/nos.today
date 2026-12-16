@@ -2,7 +2,24 @@
 @plugin "daisyui" {
   themes: dracula --default;
 }
-@plugin "@tailwindcss/typography";
+
+.about {
+  h2 {
+    @apply mt-12 mb-6 text-2xl font-bold text-base-content;
+  }
+
+  p:not(:last-child) {
+    @apply my-5;
+  }
+
+  strong {
+    @apply font-semibold text-base-content;
+  }
+
+  a {
+    @apply font-medium text-base-content underline;
+  }
+}
 
 .note-content img {
   max-width: 100%;

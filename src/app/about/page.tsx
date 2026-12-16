@@ -3,8 +3,8 @@ import { relays, searchRelays } from "@/lib/config";
 export default function Home() {
 	return (
 		<main>
-			<div className="container mx-auto mt-5 px-2 prose break-words">
-				<h1>About</h1>
+			<div className="about mx-auto mt-5 max-w-prose px-2 text-base/7 wrap-break-word text-base-content/80">
+				<h1 className="mb-8 text-4xl font-extrabold text-base-content">About</h1>
 
 				<p>
 					<strong>⚠Everything is fairly experimental.⚠</strong>
@@ -21,14 +21,12 @@ export default function Home() {
 
 				<p>Events are retrieved from the following relays:</p>
 
-				<ul>
+				<ul className="list-disc space-y-2 ps-6.5 marker:text-base-content/50">
 					{relays.map((relay: string) => (
-						<li key={relay}>
+						<li key={relay} className="ps-1.5">
 							{relay}{" "}
 							{searchRelays.includes(relay) && (
-								<span>
-									<strong>(NIP-50 supported)</strong>
-								</span>
+								<strong>(NIP-50 supported)</strong>
 							)}
 						</li>
 					))}
@@ -49,7 +47,7 @@ export default function Home() {
 					sufficient (especially for older ones).
 				</p>
 
-				<hr />
+				<hr className="my-12 border-base-content/20" />
 
 				<p>
 					nos.today and search.nos.today are built by{" "}
