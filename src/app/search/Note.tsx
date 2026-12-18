@@ -51,6 +51,9 @@ export const Note = memo(function Note({ note, profile, queryTerms }: Props) {
 	const noteId = nip19.neventEncode({ id: note.id, kind: note.kind });
 	const pubkeyUri = `nostr:${npub}`;
 	const noteUri = `nostr:${noteId}`;
+	const displayName = profile?.display_name;
+	const handle = profile?.name && `@${profile.name}`;
+	const authorName = [displayName, handle].filter(Boolean).join(" ");
 	const proxyName = note.tags.find((tag) => tag[0] === "proxy")?.[2];
 
 	const handleNoteBodyClick: MouseEventHandler<HTMLDivElement> = (e) => {
@@ -66,36 +69,26 @@ export const Note = memo(function Note({ note, profile, queryTerms }: Props) {
 			<div className="card-body break-all wrap-anywhere p-5 text-base">
 				<div className="flex gap-3">
 					<Avatar pubkeyUri={pubkeyUri} profile={profile} />
-					<div className="flex flex-col w-full gap-2">
-						<div className="flex flex-row items-top">
-							<div className="flex-none text-sm">
-								<a href={pubkeyUri}>
+					<div className="flex min-w-0 flex-1 flex-col gap-2">
+						<div className="flex items-center gap-4">
+							<div className="flex min-w-0 flex-1 items-center gap-1">
+								<a href={pubkeyUri} title={authorName} className="truncate">
 									{!profile && (
-										<div className="my-2 h-2 w-32 bg-slate-200 rounded animate-pulse" />
+										<span className="block h-2 w-32 animate-pulse rounded bg-slate-200" />
 									)}
+									{displayName && <strong>{displayName}</strong>}{" "}
+									{handle}
 								</a>
-							</div>
-
-							<div className="flex-1 mr-4">
-								<a href={pubkeyUri}>
-									<strong>{profile?.display_name}</strong>{" "}
-									{profile?.name && `@${profile.name}`}
-								</a>
-								<span className="ml-1">
-									{npub && <CopyButton text={npub} title="Copy author npub" />}
-								</span>
+								<CopyButton text={npub} title="Copy author npub" />
 								{proxyName && (
-									<span className="ml-2 text-base-content/60">
+									<span className="ml-1 max-w-1/2 truncate text-base-content/60" title={proxyName}>
 										via {proxyName}
 									</span>
 								)}
 							</div>
-
-							<div>
-								<span title={date.toISOString()} className="text-sm flex-none">
-									{formatNoteTime(date, app.currentTime)}
-								</span>
-							</div>
+							<span title={date.toISOString()} className="shrink-0 text-sm whitespace-nowrap">
+								{formatNoteTime(date, app.currentTime)}
+							</span>
 						</div>
 						<Nip36Protection note={note}>
 							<SnippableContent
