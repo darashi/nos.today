@@ -63,7 +63,7 @@ export const Note = memo(function Note({ note, profile, queryTerms }: Props) {
 
 	return (
 		<div key={note.id} className="card card-bordered shadow-lg my-3">
-			<div className="card-body break-all p-5 text-base">
+			<div className="card-body break-all wrap-anywhere p-5 text-base">
 				<div className="flex gap-3">
 					<Avatar pubkeyUri={pubkeyUri} profile={profile} />
 					<div className="flex flex-col w-full gap-2">
